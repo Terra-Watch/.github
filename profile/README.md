@@ -46,18 +46,7 @@ This part is a prototype. In simulation the network still delivers 98% of report
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-  SAT["Satellite detections"] --> F["Next-day forecast"]
-  WX["Weather, land, terrain"] --> F
-  SAT --> S["Spread outlook"]
-  WX --> S
-  ST["Lookout stations"] -- "radio" --> G["Gateway"]
-  F --> APP["TerraWatch app"]
-  S --> APP
-  G --> APP
-  APP --> P["Rangers and<br/>control room decide"]
-```
+![Satellite detections, weather and terrain feed the forecast and the spread outlook; stations report by radio through a gateway; everything meets in the app, where people decide](https://raw.githubusercontent.com/Terra-Watch/.github/main/profile/images/how-it-fits.jpg)
 
 The models only suggest. A person decides what to check, whom to send and whom to warn.
 
@@ -76,7 +65,7 @@ The models only suggest. A person decides what to check, whom to send and whom t
 ## Start here
 
 - **You work in a forest department:** [open the app](https://terra-watch-tawny.vercel.app). The forecast runs every day for Tamil Nadu and Karnataka; other states show archived days of 2025.
-- **You study fire:** the [forecast dataset](https://zenodo.org/records/23804432) covers 7,148 forest cells in 17 states, 2019 to 2025, and the [notebooks](https://github.com/Terra-Watch/wildfire-ignition-forecasting/tree/main/notebooks) explain it from raw detections to model input.
+- **You study fire:** the [forecast dataset](https://zenodo.org/records/23804432) covers 7,148 forest cells in 17 states, 2019 to 2025, and the [notebooks](https://github.com/Terra-Watch/wildfire-ignition-forecasting/tree/main/notebooks) explain it from raw detections to model input. There are Zenodo records for the [spread](https://doi.org/10.5281/zenodo.25594857) and [sound](https://doi.org/10.5281/zenodo.25595011) work too.
 - **You have an ESP32 and an SX1278 radio:** follow the [hardware test guide](https://github.com/Terra-Watch/relay-firmware/blob/main/TESTING.md) and tell us what happened. Real radio measurements are what the project lacks most.
 
 <sub>A fire here means a satellite detection inside mapped forest boundaries. Small fires and fires under cloud are missed, so an empty map does not prove that nothing is burning. Data: NASA FIRMS, ERA5-Land, NOAA GFS, Open-Meteo, MODIS, Sentinel-2, Copernicus DEM, ESA WorldCover, WorldPop. Maps © OpenStreetMap contributors.</sub>
